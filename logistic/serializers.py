@@ -9,6 +9,7 @@ class ProductSerializer(serializers.ModelSerializer):
 
 
 class ProductPositionSerializer(serializers.ModelSerializer):
+    quantity = serializers.IntegerField(required=True)
     class Meta:
         model = StockProduct
         fields = ["id", "product", "quantity", "price"]
