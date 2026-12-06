@@ -1,4 +1,5 @@
 from rest_framework import serializers
+
 from logistic.models import Product, Stock, StockProduct
 
 
@@ -10,6 +11,7 @@ class ProductSerializer(serializers.ModelSerializer):
 
 class ProductPositionSerializer(serializers.ModelSerializer):
     quantity = serializers.IntegerField(required=True)
+
     class Meta:
         model = StockProduct
         fields = ["id", "product", "quantity", "price"]

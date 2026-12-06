@@ -31,6 +31,7 @@ class DemoPagesTest(TestCase):
         self.assertEqual(Stock.objects.count(), 3)
         self.assertEqual(StockProduct.objects.count(), 9)
 
+
 class ProductAPITest(TestCase):
     fixtures = ["demo_data.json"]
 
@@ -105,7 +106,9 @@ class StockAPITest(TestCase):
 
     def test_update_stock_position(self):
         position = StockProduct.objects.filter(stock_id=1, product_id=1).first()
-        self.assertIsNotNone(position, "в фикстуре должна быть позиция stock=1,product=1")
+        self.assertIsNotNone(
+            position, "в фикстуре должна быть позиция stock=1,product=1"
+        )
         response = self.client.patch(
             "/api/v1/stocks/1/",
             {
@@ -126,6 +129,7 @@ class StockAPITest(TestCase):
 
 class SerializerLogicTest(TestCase):
     """Проверяет, что переопределённые create()/update() корректны."""
+
     fixtures = ["demo_data.json"]
 
     def test_update_or_create_does_not_duplicate(self):

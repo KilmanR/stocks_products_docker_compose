@@ -1,0 +1,5 @@
+[lint]
+ignore = [
+    "RUF012",  # Django/DRF использует mutable class attributes намеренно
+    "EXE001",  # manage.py shebang без executable бита — норма
+]
